@@ -15,8 +15,9 @@ def get_response(message):
     # Convert the message to lowercase for consistent keyword matching
     message = message.lower()
     for intent_data in intents.values():
-        if any(word in message for word in intent_data["keywords"]):
-           return intent_data['response']
+        for word in intent_data["keywords"]:
+             if word in message:
+                return intent_data["response"]
     
     # Analyze the sentiment of the message using TextBlob
     sentiment = TextBlob(message).sentiment.polarity
@@ -33,7 +34,11 @@ def get_response(message):
 def chat():
     print("Chatbot: Hi, how can I help you today")
     # Continuously prompt the user for input until they choose to exit
-    while (user_message := input("You: ").strip().lower()) not in ["exit","quit","bye"]:
+    while True:
+         user_message = input("You: ").strip().lower()
+         if user_message in ["exit", "quit", "bye"]:
+            break
+         
          print(f'\nChatbot: {get_response(user_message)}')
    # here bot enters the loop and starts answering until user types exit, quit or bye
 
